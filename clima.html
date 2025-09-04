@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previsão do Tempo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f7fa;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .weather-container {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #00796b;
+        }
+        .city-input {
+            width: 100%;
+            padding: 0.6rem;
+            border: 2px solid #4b0082;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .btn {
+            background-color: #4b0082;
+            color: #ffffff;
+            border: none;
+            padding: 0.6rem;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #370062;
+        }
+        .weather-info {
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="weather-container">
+    <h1>Previsão do Tempo</h1>
+    <input type="text" class="city-input" id="cityInput" placeholder="Digite a cidade...">
+    <button class="btn" onclick="getWeather()">Ver previsão</button>
+    <div class="weather-info" id="weatherInfo">
+        <!-- Informações do tempo aparecerão aqui -->
+    </div>
+</div>
+
+<script>
+    function getWeather() {
+        const city = document.getElementById("cityInput").value;
+        const weatherInfoDiv = document.getElementById("weatherInfo");
+
+        // Simulação de dados de previsão de tempo
+        const sampleWeatherData = {
+            "São Paulo": { temperature: 26, condition: "Ensolarado" },
+            "Rio de Janeiro": { temperature: 28, condition: "Parcialmente nublado" },
+            "Curitiba": { temperature: 18, condition: "Chuvoso" },
+            "Belo Horizonte": { temperature: 24, condition: "Nublado" }
+        };
+
+        if (sampleWeatherData[city]) {
+            const { temperature, condition } = sampleWeatherData[city];
+            weatherInfoDiv.innerHTML = `
+                <h3>${city}</h3>
+                <p>Temperatura: ${temperature}°C</p>
+                <p>Condição: ${condition}</p>
+            `;
+        } else {
+            weatherInfoDiv.innerHTML = `<p>Cidade não encontrada. Tente novamente!</p>`;
+        }
+    }
+</script>
+
+</body>
+</html>
